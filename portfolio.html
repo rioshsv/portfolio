@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name — Creative · Marketing · PR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:   #F7F2EA;
+      --parchment: #EDE5D8;
+      --sand:    #D9CBBA;
+      --warm:    #B8A48E;
+      --brown:   #6B5440;
+      --dark:    #231A14;
+      --accent:  #B5714A;
+      --sage:    #7A9272;
+      --white:   #FDFAF5;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--dark); font-family: 'Outfit', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 64px;
+      background: rgba(247,242,234,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,164,142,0.15);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--dark); text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 40px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brown); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-hire { padding: 9px 22px; background: var(--accent); border-radius: 100px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); text-decoration: none; transition: background 0.2s; }
+    .nav-hire:hover { background: var(--brown); }
+
+    /* HERO */
+    #hero { min-height: 100vh; padding: 140px 64px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Cormorant Garamond', serif; font-size: clamp(8rem,18vw,18rem); font-weight: 300; font-style: italic; color: rgba(181,113,74,0.055); white-space: nowrap; user-select: none; pointer-events: none; }
+    .hero-available { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 28px; opacity: 0; animation: slideUp 0.7s 0.1s forwards; }
+    .hero-available::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+    .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 9vw, 9rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; color: var(--dark); opacity: 0; animation: slideUp 0.8s 0.25s forwards; }
+    .hero-name span { font-style: italic; color: var(--accent); }
+    .hero-disciplines { margin-top: 32px; display: flex; align-items: center; gap: 0; opacity: 0; animation: slideUp 0.8s 0.4s forwards; flex-wrap: wrap; }
+    .disc-label { font-size: clamp(0.85rem,1.5vw,1.1rem); letter-spacing: 0.08em; color: var(--brown); padding: 0 20px; white-space: nowrap; }
+    .disc-label:first-child { padding-left: 0; }
+    .disc-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+    .hero-bottom { margin-top: 64px; display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: slideUp 0.8s 0.55s forwards; }
+    .hero-bio { max-width: 420px; font-size: 1rem; line-height: 1.8; color: var(--brown); }
+    .hero-bio strong { font-weight: 500; color: var(--dark); }
+    .hero-stats { display: flex; gap: 48px; }
+    .stat-item { text-align: right; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; line-height: 1; color: var(--dark); }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); margin-top: 4px; }
+    .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; animation: fadeIn 1s 1s forwards; }
+    .hero-scroll span { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm); }
+    .scroll-bar { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrollDrop 1.8s ease-in-out infinite; }
+    @keyframes scrollDrop { 0%{transform:scaleY(0);transform-origin:top;opacity:1} 50%{transform:scaleY(1);transform-origin:top;opacity:1} 100%{transform:scaleY(1);transform-origin:bottom;opacity:0} }
+
+    /* WORK */
+    #work { padding: 100px 64px; background: var(--white); }
+    .work-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .section-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,4vw,3.4rem); font-weight: 300; line-height: 1.1; color: var(--dark); }
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .tabs { display: flex; border-bottom: 1px solid var(--sand); margin-bottom: 52px; }
+    .tab-btn { padding: 14px 28px; font-family: 'Outfit', sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+    .tab-btn.active { color: var(--dark); border-bottom-color: var(--accent); }
+    .tab-btn:hover:not(.active) { color: var(--brown); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Design */
+    .design-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .design-card { border-radius: 3px; overflow: hidden; background: var(--parchment); transition: transform 0.4s cubic-bezier(.25,.8,.25,1); }
+    .design-card:first-child { grid-column: span 2; }
+    .design-card:hover { transform: translateY(-3px); }
+    .design-thumb { aspect-ratio: 4/3; position: relative; overflow: hidden; }
+    .design-card:first-child .design-thumb { aspect-ratio: 16/9; }
+    .d-fill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-style: italic; color: rgba(255,255,255,0.2); transition: transform 0.5s; }
+    .design-card:hover .d-fill { transform: scale(1.05); }
+    .d1 { background: linear-gradient(135deg,#C9B9A6,#A8917A); }
+    .d2 { background: linear-gradient(135deg,#A8B89C,#7A9272); }
+    .d3 { background: linear-gradient(135deg,#C4AE96,#9E7E64); }
+    .design-info { padding: 22px 24px; }
+    .di-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--dark); margin-bottom: 4px; }
+    .di-type { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); }
+
+    /* Marketing */
+    .marketing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .mkt-card { background: var(--parchment); border-radius: 3px; padding: 36px; border-left: 3px solid transparent; transition: border-color 0.3s, transform 0.3s; }
+    .mkt-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .mkt-icon { font-size: 1.8rem; margin-bottom: 20px; }
+    .mkt-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--dark); margin-bottom: 12px; }
+    .mkt-body { font-size: 0.88rem; line-height: 1.75; color: var(--brown); margin-bottom: 24px; }
+    .mkt-results { display: flex; gap: 24px; flex-wrap: wrap; }
+    .mkt-stat { display: flex; flex-direction: column; }
+    .mkt-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--accent); line-height: 1; }
+    .mkt-stat-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); margin-top: 3px; }
+    .mkt-tag { display: inline-block; padding: 4px 12px; background: rgba(181,113,74,0.1); border-radius: 100px; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+
+    /* PR */
+    .pr-list { display: flex; flex-direction: column; gap: 2px; }
+    .pr-item { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 32px; padding: 28px 32px; background: var(--parchment); border-radius: 2px; transition: background 0.2s; }
+    .pr-item:hover { background: var(--sand); }
+    .pr-outlet { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brown); }
+    .pr-headline { font-size: 0.95rem; line-height: 1.5; color: var(--dark); }
+    .pr-headline em { font-style: italic; color: var(--brown); font-size: 0.83rem; }
+    .pr-meta { text-align: right; }
+    .pr-type { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(181,113,74,0.1); padding: 4px 10px; border-radius: 100px; white-space: nowrap; }
+    .pr-date { font-size: 0.7rem; color: var(--warm); margin-top: 6px; }
+
+    /* Social */
+    .social-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .social-post { background: var(--parchment); border-radius: 3px; overflow: hidden; transition: transform 0.3s; }
+    .social-post:hover { transform: translateY(-4px); }
+    .social-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .s1 { background: linear-gradient(135deg,#D4C0A8,#B89878); }
+    .s2 { background: linear-gradient(135deg,#A8C0A0,#7A9872); }
+    .s3 { background: linear-gradient(135deg,#C0B4A0,#9A8870); }
+    .s4 { background: linear-gradient(135deg,#B8C4B0,#8A9882); }
+    .social-caption { padding: 14px 16px; font-size: 0.78rem; line-height: 1.5; color: var(--brown); }
+    .social-platform { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .social-reach { margin-top: 8px; font-size: 0.68rem; color: var(--warm); }
+
+    /* ABOUT */
+    #about { padding: 100px 64px; background: var(--dark); display: grid; grid-template-columns: 1.1fr 1fr; gap: 100px; align-items: center; position: relative; overflow: hidden; }
+    #about::before { content: ''; position: absolute; bottom: -150px; right: -150px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(181,113,74,0.1) 0%, transparent 70%); }
+    .about-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .about-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem,4vw,3.8rem); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 28px; }
+    .about-heading em { font-style: italic; color: var(--accent); }
+    .about-body { font-size: 0.95rem; line-height: 1.85; color: var(--warm); margin-bottom: 16px; }
+    .about-body strong { color: var(--sand); font-weight: 400; }
+    .about-edu { margin-top: 36px; padding: 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(184,164,142,0.1); border-radius: 3px; }
+    .edu-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--cream); margin-bottom: 4px; }
+    .edu-school { font-size: 0.85rem; color: var(--warm); }
+    .skills-block { margin-bottom: 32px; }
+    .skills-block-title { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(184,164,142,0.15); display: flex; align-items: center; gap: 10px; }
+    .skills-block-title::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sk { padding: 6px 14px; border: 1px solid rgba(184,164,142,0.2); border-radius: 100px; font-size: 0.72rem; color: var(--sand); transition: background 0.2s, border-color 0.2s; }
+    .sk:hover { background: rgba(181,113,74,0.15); border-color: var(--accent); }
+
+    /* CONTACT */
+    #contact { padding: 100px 64px; background: var(--cream); }
+    .contact-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .contact-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .contact-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,6vw,6rem); font-weight: 300; line-height: 1; color: var(--dark); margin-bottom: 24px; }
+    .contact-heading em { font-style: italic; color: var(--accent); }
+    .contact-sub { font-size: 1rem; line-height: 1.8; color: var(--brown); max-width: 480px; margin: 0 auto 48px; }
+    .contact-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .btn-primary { padding: 16px 40px; background: var(--accent); border-radius: 100px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+    .btn-secondary { padding: 15px 40px; border: 1px solid var(--warm); border-radius: 100px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brown); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-details { margin-top: 64px; display: flex; justify-content: center; gap: 60px; padding-top: 48px; border-top: 1px solid var(--sand); }
+    .cd-item { text-align: center; }
+    .cd-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
+    .cd-value { font-size: 0.9rem; color: var(--brown); }
+    .cd-value a { color: var(--accent); text-decoration: none; }
+
+    /* FOOTER */
+    footer { padding: 28px 64px; background: var(--dark); display: flex; justify-content: space-between; align-items: center; }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(237,229,216,0.4); }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(184,164,142,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @keyframes slideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+
+    @media (max-width: 960px) {
+      nav { padding: 18px 28px; }
+      .nav-links { display: none; }
+      #hero { padding: 120px 28px 80px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 36px; }
+      .hero-stats { gap: 32px; }
+      #work { padding: 80px 28px; }
+      .design-grid { grid-template-columns: 1fr; }
+      .design-card:first-child { grid-column: auto; }
+      .marketing-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr 1fr; }
+      .pr-item { grid-template-columns: 1fr; gap: 8px; }
+      .pr-meta { text-align: left; }
+      #about { grid-template-columns: 1fr; padding: 80px 28px; gap: 48px; }
+      #contact { padding: 80px 28px; }
+      .contact-details { flex-wrap: wrap; gap: 28px; }
+      footer { padding: 24px 28px; flex-direction: column; gap: 16px; }
+      .tab-btn { padding: 12px 16px; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Your Name</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-hire">Open to work</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-text">Creative</div>
+  <p class="hero-available">Available for full-time roles · Class of 2025</p>
+  <h1 class="hero-name">Your <span>Name.</span></h1>
+  <div class="hero-disciplines">
+    <span class="disc-label">Creative Design</span>
+    <span class="disc-dot"></span>
+    <span class="disc-label">Marketing Strategy</span>
+    <span class="disc-dot"></span>
+    <span class="disc-label">PR & Communications</span>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-bio">
+      A <strong>multi-disciplinary creative</strong> who bridges visual storytelling, strategic marketing, and communications. I build brands that speak — and campaigns that get heard.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Disciplines</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Internships</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="work-intro reveal">
+    <div>
+      <p class="section-tag">Portfolio</p>
+      <h2 class="section-title">Selected <em>work</em></h2>
+    </div>
+  </div>
+  <div class="tabs reveal">
+    <button class="tab-btn active" data-tab="design">Creative Design</button>
+    <button class="tab-btn" data-tab="marketing">Marketing</button>
+    <button class="tab-btn" data-tab="pr">PR & Media</button>
+    <button class="tab-btn" data-tab="social">Social Content</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-design">
+    <div class="design-grid">
+      <div class="design-card">
+        <div class="design-thumb"><div class="d-fill d1">Bloom</div></div>
+        <div class="design-info">
+          <div class="di-title">Bloom — Brand Identity System</div>
+          <div class="di-type">Branding · Logo · Visual Identity</div>
+        </div>
+      </div>
+      <div class="design-card">
+        <div class="design-thumb"><div class="d-fill d2">Grove</div></div>
+        <div class="design-info">
+          <div class="di-title">Grove — App UI Design</div>
+          <div class="di-type">UI/UX · Mobile Design</div>
+        </div>
+      </div>
+      <div class="design-card">
+        <div class="design-thumb"><div class="d-fill d3">Volta</div></div>
+        <div class="design-info">
+          <div class="di-title">Volta — Campaign Art Direction</div>
+          <div class="di-type">Art Direction · Print</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-marketing">
+    <div class="marketing-grid">
+      <div class="mkt-card">
+        <div class="mkt-icon">📈</div>
+        <span class="mkt-tag">Paid Campaign</span>
+        <div class="mkt-title">Seasonal Launch — E-Commerce Brand</div>
+        <p class="mkt-body">Developed and executed a full-funnel paid social campaign for a DTC fashion brand's spring launch, including creative strategy, copy, and performance tracking.</p>
+        <div class="mkt-results">
+          <div class="mkt-stat"><span class="mkt-stat-num">3.4×</span><span class="mkt-stat-label">ROAS</span></div>
+          <div class="mkt-stat"><span class="mkt-stat-num">42%</span><span class="mkt-stat-label">CTR lift</span></div>
+          <div class="mkt-stat"><span class="mkt-stat-num">$12K</span><span class="mkt-stat-label">Revenue</span></div>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-icon">✉️</div>
+        <span class="mkt-tag">Email Marketing</span>
+        <div class="mkt-title">Newsletter Redesign — B2B SaaS</div>
+        <p class="mkt-body">Redesigned and rewrote a monthly newsletter for a SaaS startup, improving open rates and click-throughs by restructuring content hierarchy and tone.</p>
+        <div class="mkt-results">
+          <div class="mkt-stat"><span class="mkt-stat-num">58%</span><span class="mkt-stat-label">Open rate</span></div>
+          <div class="mkt-stat"><span class="mkt-stat-num">2×</span><span class="mkt-stat-label">Clicks</span></div>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-icon">🎯</div>
+        <span class="mkt-tag">Campaign Strategy</span>
+        <div class="mkt-title">Go-to-Market Plan — Student Startup</div>
+        <p class="mkt-body">Led GTM strategy for a student-founded app: audience segmentation, channel selection, messaging framework, and a full launch calendar.</p>
+        <div class="mkt-results">
+          <div class="mkt-stat"><span class="mkt-stat-num">800+</span><span class="mkt-stat-label">Launch sign-ups</span></div>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-icon">🔍</div>
+        <span class="mkt-tag">SEO & Content</span>
+        <div class="mkt-title">Content Strategy — Wellness Blog</div>
+        <p class="mkt-body">Built a 3-month editorial calendar and SEO content strategy for a wellness brand, with measurable organic growth.</p>
+        <div class="mkt-results">
+          <div class="mkt-stat"><span class="mkt-stat-num">+110%</span><span class="mkt-stat-label">Organic traffic</span></div>
+          <div class="mkt-stat"><span class="mkt-stat-num">14</span><span class="mkt-stat-label">Articles</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-pr">
+    <div class="pr-list">
+      <div class="pr-item">
+        <div class="pr-outlet">Adweek</div>
+        <div class="pr-headline">"Young designers redefining brand storytelling for Gen Z"<br><em>Feature placement secured during agency internship</em></div>
+        <div class="pr-meta"><div class="pr-type">Feature</div><div class="pr-date">Mar 2025</div></div>
+      </div>
+      <div class="pr-item">
+        <div class="pr-outlet">Forbes</div>
+        <div class="pr-headline">"10 student entrepreneurs building brands that matter"<br><em>Coordinated press outreach and media kit for university client</em></div>
+        <div class="pr-meta"><div class="pr-type">Placement</div><div class="pr-date">Jan 2025</div></div>
+      </div>
+      <div class="pr-item">
+        <div class="pr-outlet">NPR</div>
+        <div class="pr-headline">"The creative economy goes back to basics — and these grads are leading"<br><em>Pitched story angle, media relations, and interview prep</em></div>
+        <div class="pr-meta"><div class="pr-type">Broadcast</div><div class="pr-date">Nov 2024</div></div>
+      </div>
+      <div class="pr-item">
+        <div class="pr-outlet">Digiday</div>
+        <div class="pr-headline">"How micro-campaigns are outperforming mass media for niche DTC brands"<br><em>Contributed expert perspective; coordinated quote and media follow-up</em></div>
+        <div class="pr-meta"><div class="pr-type">Mention</div><div class="pr-date">Sep 2024</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-social">
+    <div class="social-grid">
+      <div class="social-post">
+        <div class="social-img s1">🌿</div>
+        <div class="social-caption">
+          <div class="social-platform">Instagram · Brand</div>
+          Product launch carousel for a sustainable fashion brand. Designed visuals and wrote copy.
+          <div class="social-reach">↑ 4.2K reach · 312 saves</div>
+        </div>
+      </div>
+      <div class="social-post">
+        <div class="social-img s2">💡</div>
+        <div class="social-caption">
+          <div class="social-platform">LinkedIn · Thought Leadership</div>
+          Ghostwritten executive series for a tech founder — 3-part thought leadership campaign.
+          <div class="social-reach">↑ 18K impressions · 400+ engagements</div>
+        </div>
+      </div>
+      <div class="social-post">
+        <div class="social-img s3">📱</div>
+        <div class="social-caption">
+          <div class="social-platform">TikTok · Campaign</div>
+          Scripted and produced a 5-video series for a student org's awareness drive.
+          <div class="social-reach">↑ 62K views · 8.9% engagement rate</div>
+        </div>
+      </div>
+      <div class="social-post">
+        <div class="social-img s4">✨</div>
+        <div class="social-caption">
+          <div class="social-platform">Instagram · Storytelling</div>
+          Behind-the-scenes brand story series for a local restaurant rebrand.
+          <div class="social-reach">↑ 9.1K reach · 22% more profile visits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="reveal">
+    <p class="about-tag">About me</p>
+    <h2 class="about-heading">Where <em>creativity</em><br>meets strategy</h2>
+    <p class="about-body">I'm a <strong>recent graduate</strong> who spent four years building a rare skill set that crosses visual design, marketing, and communications. I don't just make things look good — I make sure they work.</p>
+    <p class="about-body">I've interned at a boutique branding agency, a growth-stage startup's marketing team, and a PR firm — giving me hands-on experience across every touchpoint of a brand's life.</p>
+    <div class="about-edu">
+      <div class="edu-label">Education</div>
+      <div class="edu-degree">B.S. in Communications & Design</div>
+      <div class="edu-school">Your University · Class of 2025 · GPA 3.8</div>
+    </div>
+  </div>
+  <div class="reveal reveal-d1">
+    <div class="skills-block">
+      <div class="skills-block-title">Creative Design</div>
+      <div class="skills-list">
+        <span class="sk">Brand Identity</span><span class="sk">Typography</span><span class="sk">Figma</span><span class="sk">Art Direction</span><span class="sk">Adobe Suite</span><span class="sk">Motion Design</span>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div class="skills-block-title">Marketing</div>
+      <div class="skills-list">
+        <span class="sk">Paid Social</span><span class="sk">Email Marketing</span><span class="sk">SEO/SEM</span><span class="sk">Content Strategy</span><span class="sk">Google Analytics</span><span class="sk">Campaign Planning</span>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div class="skills-block-title">PR & Communications</div>
+      <div class="skills-list">
+        <span class="sk">Media Relations</span><span class="sk">Press Writing</span><span class="sk">Crisis Comms</span><span class="sk">Pitching</span><span class="sk">Social Copy</span><span class="sk">Storytelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="contact-tag">Let's work together</p>
+    <h2 class="contact-heading">Hire me.<br><em>Let's build something.</em></h2>
+    <p class="contact-sub">Actively looking for full-time roles in creative, marketing, or communications. Open to agencies, in-house teams, and startups.</p>
+    <div class="contact-actions">
+      <a href="mailto:hello@yourname.com" class="btn-primary">Send an email</a>
+      <a href="#" class="btn-secondary">Download résumé</a>
+    </div>
+    <div class="contact-details">
+      <div class="cd-item"><div class="cd-label">Email</div><div class="cd-value"><a href="mailto:hello@yourname.com">hello@yourname.com</a></div></div>
+      <div class="cd-item"><div class="cd-label">Location</div><div class="cd-value">Your City, State</div></div>
+      <div class="cd-item"><div class="cd-label">LinkedIn</div><div class="cd-value"><a href="#">linkedin.com/in/yourname</a></div></div>
+      <div class="cd-item"><div class="cd-label">Available</div><div class="cd-value">Immediately</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Your Name · Portfolio 2025</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Behance</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Résumé</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
